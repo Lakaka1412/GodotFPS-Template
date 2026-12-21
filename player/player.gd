@@ -69,6 +69,8 @@ var is_alive: bool = true
 const HIT_STAGGER: float = 40.0
 
 var _stand_check_shape: CapsuleShape3D
+var _damage_flash: ColorRect
+var _damage_flash_tween: Tween
 
 
 func _ready() -> void:
@@ -304,6 +306,23 @@ func _headbob(time: float, amp: float) -> Vector3:
 	pos.y = sin(time * BOB_FREQ) * amp
 	pos.x = cos(time * BOB_FREQ * 0.5) * amp
 	return pos
+
+
+func flash_damage() -> void:
+	if not _damage_flash:
+		var layer := CanvasLayer.new()
+		layer.layer = 20
+		add_child(layer)
+		_damage_flash = ColorRect.new()
+		_damage_flash.color = Color(1.0, 0.025, 0.015, 0.0)
+		_damage_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_damage_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		layer.add_child(_damage_flash)
+	if _damage_flash_tween and _damage_flash_tween.is_running():
+		_damage_flash_tween.kill()
+	_damage_flash.color.a = 0.3
+	_damage_flash_tween = create_tween()
+	_damage_flash_tween.tween_property(_damage_flash, "color:a", 0.0, 0.28)
 
 
 func get_damage(damage: float, direction: Vector3, is_enemy_damage: bool = false) -> void:
