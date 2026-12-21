@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://common/projectile/molotov_projectile.gd" id="1_mol_proj"]
+[ext_resource type="PackedScene" path="res://common/projectile/molotov_fire_area.tscn" id="2_fire_area"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+transparency = 1
+albedo_color = Color(0.5, 0.72, 0.36, 0.65)
+roughness = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+material = SubResource("StandardMaterial3D_glass")
+top_radius = 0.048
+bottom_radius = 0.05
+height = 0.18
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuel"]
+albedo_color = Color(0.95, 0.45, 0.06, 1)
+emission_enabled = true
+emission = Color(0.75, 0.26, 0.02, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fuel"]
+material = SubResource("StandardMaterial3D_fuel")
+top_radius = 0.043
+bottom_radius = 0.044
+height = 0.11
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+material = SubResource("StandardMaterial3D_glass")
+top_radius = 0.018
+bottom_radius = 0.022
+height = 0.085
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wick"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.12, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_wick_flame"]
+material = SubResource("StandardMaterial3D_wick")
+radius = 0.035
+height = 0.085
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_trail"]
+direction = Vector3(0, 1, 0)
+spread = 25.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.6
+gravity = Vector3(0, 1.8, 0)
+scale_min = 0.4
+scale_max = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trail_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.08, 0.85)
+
+[sub_resource type="SphereMesh" id="SphereMesh_trail"]
+material = SubResource("StandardMaterial3D_trail_mat")
+radius = 0.055
+height = 0.11
+radial_segments = 6
+rings = 4
+
+[node name="MolotovProjectile" type="Node3D"]
+script = ExtResource("1_mol_proj")
+fire_area_scene = ExtResource("2_fire_area")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_body")
+
+[node name="Fuel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0)
+mesh = SubResource("CylinderMesh_fuel")
+
+[node name="Neck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_neck")
+
+[node name="WickFlame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+mesh = SubResource("SphereMesh_wick_flame")
+
+[node name="TrailParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+amount = 20
+lifetime = 0.32
+process_material = SubResource("ParticleProcessMaterial_trail")
+draw_pass_1 = SubResource("SphereMesh_trail")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+light_color = Color(1, 0.55, 0.12, 1)
+light_energy = 2.0
+omni_range = 4.0

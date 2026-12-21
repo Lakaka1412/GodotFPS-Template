@@ -1,0 +1,217 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dtkna74y7fni" path="res://common/weapon/weapon_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://common/projectile/molotov_projectile.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://resources/sfx/weapons/change_weapon.wav" id="3_throw_sfx"]
+[ext_resource type="Script" path="res://common/weapon/molotov_flame_flicker.gd" id="4_flicker"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+transparency = 1
+albedo_color = Color(0.52, 0.72, 0.38, 0.58)
+roughness = 0.12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+material = SubResource("StandardMaterial3D_glass")
+top_radius = 0.036
+bottom_radius = 0.038
+height = 0.14
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuel"]
+albedo_color = Color(0.96, 0.46, 0.08, 0.92)
+emission_enabled = true
+emission = Color(0.65, 0.24, 0.02, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fuel"]
+material = SubResource("StandardMaterial3D_fuel")
+top_radius = 0.032
+bottom_radius = 0.033
+height = 0.085
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shoulder"]
+material = SubResource("StandardMaterial3D_glass")
+top_radius = 0.015
+bottom_radius = 0.036
+height = 0.045
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+material = SubResource("StandardMaterial3D_glass")
+top_radius = 0.014
+bottom_radius = 0.015
+height = 0.065
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rag"]
+albedo_color = Color(0.28, 0.2, 0.14, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_rag"]
+material = SubResource("StandardMaterial3D_rag")
+size = Vector3(0.018, 0.062, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame_outer"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.06, 0.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame_outer"]
+material = SubResource("StandardMaterial3D_flame_outer")
+radius = 0.024
+height = 0.062
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame_inner"]
+shading_mode = 0
+albedo_color = Color(1, 0.92, 0.35, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame_inner"]
+material = SubResource("StandardMaterial3D_flame_inner")
+radius = 0.014
+height = 0.038
+
+[node name="Molotov" unique_id=1058031305 instance=ExtResource("1_base")]
+weapon_slot = 4
+weapon_display_name = "MOLOTOV"
+allow_aim_mode = false
+is_projectile = true
+throwable_scene = ExtResource("2_proj")
+throw_speed = 18.0
+throw_up_boost = 4.2
+firing_distance = 30.0
+animation_fire = "grenade"
+animation_reload = ""
+bullet_type = 12
+damage = 35.0
+cooldown = 1.1
+burst_mode = false
+consume = 1
+reload_required = false
+mag_capacity = 1
+firing_vfx = null
+bullet_decal = null
+
+[node name="StandardAimPosition" parent="." index="0" unique_id=643753700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.04, -0.1)
+
+[node name="FocusedAimPosition" parent="." index="1" unique_id=1608304768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.04, -0.1)
+
+[node name="FiringSFX" parent="SFX" index="0" unique_id=1361007207]
+stream = ExtResource("3_throw_sfx")
+volume_db = -6.0
+pitch_scale = 1.6
+
+[node name="fps_demo_arms" parent="." index="6" unique_id=1804116874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.04, -0.1)
+
+[node name="Skeleton3D" parent="fps_demo_arms/Armature" parent_id_path=PackedInt32Array(1804116874, 66851996) index="0" unique_id=1936994467]
+bones/1/position = Vector3(-0.027379394, -0.10630757, 0.10846783)
+bones/1/rotation = Quaternion(-0.0053882287, 0.70708615, 0.7070863, 0.0053883777)
+bones/2/position = Vector3(0.10031283, -0.19245261, 0.2214856)
+bones/2/rotation = Quaternion(0.060673997, -0.32017758, -0.6183116, -0.71518934)
+bones/3/position = Vector3(-0.32028955, -0.1763496, -0.3750215)
+bones/4/rotation = Quaternion(0.0894296, -0.03237169, 0.7938477, 0.6006333)
+bones/5/rotation = Quaternion(0.13131444, -0.017149435, 0.3057969, 0.9428418)
+bones/6/rotation = Quaternion(-0.14422871, 0.09141464, -0.44766244, 0.87774706)
+bones/7/position = Vector3(0.011986115, 0.14958593, 0.007244906)
+bones/7/rotation = Quaternion(0.5406231, -0.44902936, 0.543486, 0.45904487)
+bones/8/rotation = Quaternion(0.58973587, -0.0008910951, -0.010636619, 0.8075257)
+bones/9/position = Vector3(0.011897045, 0.14725927, -0.02875784)
+bones/9/rotation = Quaternion(0.51445967, -0.41701794, 0.56663615, 0.49025577)
+bones/10/rotation = Quaternion(0.6310488, 0.036016002, 0.05982308, 0.772594)
+bones/11/position = Vector3(0.00015148474, 0.12352116, -0.054988522)
+bones/11/rotation = Quaternion(0.47302362, -0.5156928, 0.46531072, 0.54202926)
+bones/12/rotation = Quaternion(0.76756555, 0.051330764, -0.01591174, 0.6387138)
+bones/13/position = Vector3(0.012414113, 0.11660461, 0.02244972)
+bones/13/rotation = Quaternion(0.122694194, -0.697752, -0.04007292, 0.7046152)
+bones/14/rotation = Quaternion(0.7193915, 0.0288421, -0.006829018, 0.69397223)
+bones/15/position = Vector3(-0.02851921, 0.04678295, 0.049169566)
+bones/15/rotation = Quaternion(0.13457823, -0.61697054, 0.13800323, 0.76301455)
+bones/16/rotation = Quaternion(-0.30459246, -0.050455566, 0.029515117, 0.9506874)
+bones/17/position = Vector3(-0.00012047607, 0.08684498, 1.6050293e-06)
+bones/17/rotation = Quaternion(-4.1174752e-09, -1.0702909e-08, 0.7071068, 0.7071068)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/position = Vector3(0.32028925, -0.1763496, -0.37502173)
+bones/19/rotation = Quaternion(-0.021344217, 0.0012189299, -0.835448, 0.54915345)
+bones/20/rotation = Quaternion(0.00065497885, -0.001890883, -0.00287715, 0.9999939)
+bones/21/rotation = Quaternion(-0.1098266, -0.47672457, -0.40443304, 0.7727262)
+bones/22/position = Vector3(-0.02500237, 0.12888941, -0.021612708)
+bones/22/rotation = Quaternion(0.15323836, 0.6562238, -0.1562632, 0.722129)
+bones/23/rotation = Quaternion(0.5862371, -0.16324385, -0.023118857, 0.7931854)
+bones/24/position = Vector3(-0.024957847, 0.12135505, -0.04447087)
+bones/24/rotation = Quaternion(0.18311842, 0.6252817, -0.2703447, 0.70880485)
+bones/25/rotation = Quaternion(0.48480466, -0.08172656, -0.011129481, 0.87072474)
+bones/26/position = Vector3(-0.01765145, 0.11111832, -0.06494659)
+bones/26/rotation = Quaternion(0.059837174, 0.6741297, -0.17832471, 0.7142612)
+bones/27/rotation = Quaternion(0.5721426, -0.07072084, -0.001450481, 0.81709814)
+bones/28/position = Vector3(-0.025657302, 0.123247586, 0.0053084046)
+bones/28/rotation = Quaternion(0.20873393, 0.6346767, -0.10254352, 0.7369535)
+bones/29/rotation = Quaternion(0.5517925, -0.24240057, -0.04821396, 0.79651904)
+bones/30/position = Vector3(0.0045043076, 0.056675978, 0.039626583)
+bones/30/rotation = Quaternion(0.46968606, 0.4977992, -0.14786386, 0.71395195)
+bones/31/rotation = Quaternion(-0.026139345, 0.029967021, -0.18505952, 0.98192245)
+bones/32/position = Vector3(0.000120485936, 0.08684498, 1.5972983e-06)
+bones/32/scale = Vector3(1, 1, 1)
+
+[node name="Holder_R" parent="fps_demo_arms/Armature/Skeleton3D" index="0" unique_id=796952825]
+transform = Transform3D(0.015240042, -0.99988365, -1.6265972e-07, -8.009376e-08, 5.354662e-08, 0.9999998, -0.9998837, -0.015240298, 6.8597345e-08, 0.028598038, -0.106309175, -0.1952849)
+
+[node name="MolotovBottle" type="Node3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R" node_paths=PackedStringArray("flame_core", "flame_tip", "flame_light")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.04)
+script = ExtResource("4_flicker")
+flame_core = NodePath("FlameCore")
+flame_tip = NodePath("FlameTip")
+flame_light = NodePath("FlameLight")
+
+[node name="GlassBody" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+layers = 2
+mesh = SubResource("CylinderMesh_body")
+
+[node name="FuelFill" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_fuel")
+
+[node name="BottleShoulder" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.092, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_shoulder")
+
+[node name="BottleNeck" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.145, 0)
+layers = 2
+mesh = SubResource("CylinderMesh_neck")
+
+[node name="ClothWick" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0.006, 0.192, 0)
+layers = 2
+mesh = SubResource("BoxMesh_rag")
+
+[node name="FlameCore" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0.228, 0)
+layers = 2
+mesh = SubResource("SphereMesh_flame_outer")
+
+[node name="FlameTip" type="MeshInstance3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0.236, 0)
+layers = 2
+mesh = SubResource("SphereMesh_flame_inner")
+
+[node name="FlameLight" type="OmniLight3D" parent="fps_demo_arms/Armature/Skeleton3D/Holder_R/MolotovBottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0.23, 0)
+light_color = Color(1, 0.52, 0.12, 1)
+light_energy = 1.1
+omni_range = 1.6
+
+[node name="hand_R" parent="fps_demo_arms/Armature/Skeleton3D" index="1" unique_id=74823416]
+transform = Transform3D(0.99988365, 0.015240042, -1.4156103e-07, -7.4505806e-08, -8.940697e-08, 0.9999998, 0.015240298, -0.9998837, 5.9604645e-08, 0.02739498, -0.10631077, -0.10844818)
+
+[node name="Holder_L" parent="fps_demo_arms/Armature/Skeleton3D" index="2" unique_id=1430940380]
+transform = Transform3D(-0.92327267, -0.030354826, -0.38294378, -0.22801913, 0.84556705, 0.48272547, 0.30915165, 0.53300583, -0.7876101, -0.029756948, -0.17195669, -0.22623304)
+
+[node name="hand_L" parent="fps_demo_arms/Armature/Skeleton3D" index="3" unique_id=1868422015]
+transform = Transform3D(-0.030354833, 0.92327267, -0.38294378, 0.84556687, 0.22801913, 0.48272544, 0.53300583, -0.30915165, -0.7876101, -0.10993428, -0.19186166, -0.19944772)
+
+[editable path="fps_demo_arms"]

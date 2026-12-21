@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://common/projectile/molotov_fire_area.gd" id="1_fire_script"]
+[ext_resource type="AudioStream" path="res://resources/vfx/explosions/standard_explosion.wav" id="2_fire_sfx"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_burn"]
+height = 1.8
+radius = 3.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scorch"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.08, 0.05, 0.03, 0.55)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_scorch"]
+top_radius = 3.2
+bottom_radius = 3.2
+height = 0.02
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pool"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0.42, 0.06, 0.72)
+emission_enabled = true
+emission = Color(1, 0.36, 0.03, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pool"]
+top_radius = 2.65
+bottom_radius = 2.65
+height = 0.035
+radial_segments = 20
+
+[sub_resource type="Curve" id="Curve_fire_scale"]
+_data = [Vector2(0, 0.45), 0.0, 2.0, 0, 0, Vector2(0.25, 1.0), 0.0, 0.0, 0, 0, Vector2(1, 0.12), -1.2, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_fire_scale"]
+curve = SubResource("Curve_fire_scale")
+
+[sub_resource type="Gradient" id="Gradient_fire_color"]
+offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
+colors = PackedColorArray(1, 0.94, 0.38, 0.95, 1, 0.52, 0.06, 0.9, 0.85, 0.18, 0.03, 0.65, 0.18, 0.06, 0.04, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fire_color"]
+gradient = SubResource("Gradient_fire_color")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 2.6
+emission_ring_inner_radius = 0.0
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 1.6
+initial_velocity_max = 3.8
+gravity = Vector3(0, 2.2, 0)
+scale_min = 0.65
+scale_max = 1.45
+scale_curve = SubResource("CurveTexture_fire_scale")
+color_ramp = SubResource("GradientTexture1D_fire_color")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame"]
+material = SubResource("StandardMaterial3D_flame_mat")
+radius = 0.28
+height = 0.72
+radial_segments = 8
+rings = 5
+
+[sub_resource type="Gradient" id="Gradient_smoke_color"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.22, 0.16, 0.12, 0.45, 0.12, 0.11, 0.1, 0.32, 0.08, 0.08, 0.08, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_smoke_color"]
+gradient = SubResource("Gradient_smoke_color")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.2
+emission_ring_radius = 2.2
+emission_ring_inner_radius = 0.0
+direction = Vector3(0, 1, 0)
+spread = 22.0
+initial_velocity_min = 1.4
+initial_velocity_max = 2.8
+gravity = Vector3(0, 0.9, 0)
+scale_min = 0.9
+scale_max = 1.9
+color_ramp = SubResource("GradientTexture1D_smoke_color")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoke_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_smoke"]
+material = SubResource("StandardMaterial3D_smoke_mat")
+radius = 0.42
+height = 0.84
+radial_segments = 8
+rings = 4
+
+[node name="MolotovFireArea" type="Area3D"]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_fire_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_burn")
+
+[node name="ScorchDisc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+material_override = SubResource("StandardMaterial3D_scorch")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_scorch")
+
+[node name="FuelPool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("StandardMaterial3D_pool")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_pool")
+
+[node name="FireParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+amount = 64
+lifetime = 0.75
+randomness = 0.35
+process_material = SubResource("ParticleProcessMaterial_fire")
+draw_pass_1 = SubResource("SphereMesh_flame")
+
+[node name="SmokeParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+amount = 24
+lifetime = 1.6
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_smoke")
+draw_pass_1 = SubResource("SphereMesh_smoke")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+light_color = Color(1, 0.5, 0.12, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="IgnitionSFX" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_fire_sfx")
+volume_db = -3.0
+pitch_scale = 1.35

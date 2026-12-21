@@ -1,18 +1,35 @@
 [gd_scene format=3 uid="uid://cwnp28v78he3g"]
 
 [ext_resource type="PackedScene" uid="uid://dtkna74y7fni" path="res://common/weapon/weapon_base.tscn" id="1_l61x2"]
+[ext_resource type="AudioStream" path="res://resources/sfx/weapons/smg.wav" id="2_burst_sfx"]
 
 [node name="AssualtBurstRifle" unique_id=1058031305 instance=ExtResource("1_l61x2")]
-firing_distance = 60.0
+weapon_slot = 0
+weapon_display_name = "BURST RIFLE"
+firing_distance = 90.0
 animation_fire = "assualt_burst_fire"
 animation_reload = "assualt_burst_reload"
 bullet_type = 3
-cooldown = 0.1
+damage = 42.0
+cooldown = 0.09
 burst_mode = true
-mag_capacity = 40
+mag_capacity = 35
 focused_aim_fov = 55.0
-focused_aim_angle = 1.0
-standard_aim_angle = 3.2
+focused_aim_angle = 0.35
+standard_aim_angle = 1.1
+base_spread_stand = 0.28
+base_spread_crouch = 0.1
+base_spread_aim = 0.06
+move_spread_max = 3.8
+jump_spread = 6.2
+recoil_bloom_per_shot = 0.48
+recoil_bloom_max = 3.8
+spray_pattern = PackedVector2Array(0, 0, -0.05, 0.3, 0.05, 0.7, -0.1, 1.15, 0.15, 1.65, -0.15, 2.2, 0.25, 2.75, -0.35, 3.2, 0.5, 3.55, 0.9, 3.8, 0.2, 3.9, -0.8, 3.9, -1.6, 3.85, -1.2, 3.8, -0.3, 3.85, 0.8, 3.9, 1.5, 3.9, 1.0, 3.85)
+recoil_kick_scale = 0.62
+
+[node name="FiringSFX" parent="SFX" index="0" unique_id=1361007207]
+stream = ExtResource("2_burst_sfx")
+pitch_scale = 1.05
 
 [node name="StandardAimPosition" parent="." index="0" unique_id=643753700]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.25, -0.025, 0.15)
