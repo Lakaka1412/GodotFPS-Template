@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cwnp28v78he3g" path="res://weapons/assualt_burst.tscn" id="6_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://54mnvp5mwdb2" path="res://weapons/lmg.tscn" id="7_ebec5"]
 [ext_resource type="PackedScene" uid="uid://c5cmenins5u2w" path="res://weapons/knife.tscn" id="8_yllr7"]
+[ext_resource type="PackedScene" path="res://weapons/molotov.tscn" id="9_moltv"]
 [ext_resource type="Script" uid="uid://gku3bplish0s" path="res://common/utils/weapon_sub_viewport.gd" id="17_tqiix"]
 [ext_resource type="Script" uid="uid://ceq0fc565dbaa" path="res://common/managers/audio_manager.gd" id="18_x7c3f"]
 [ext_resource type="AudioStream" uid="uid://tohbwu7jgoab" path="res://player/sfx/footstep_ground.ogg" id="19_bjvpn"]
@@ -39,19 +40,21 @@ cull_mask = 1048573
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 script = ExtResource("3_rgyib")
 follow_speed = 50.0
-weapons_array = [NodePath("Knife"), NodePath("Pistol"), NodePath("AssualtRifle"), NodePath("AssualtBurstRifle"), NodePath("LMG")]
+weapons_array = [NodePath("AssualtRifle"), NodePath("Pistol"), NodePath("Knife"), NodePath("Molotov"), NodePath("AssualtBurstRifle"), NodePath("LMG")]
 
 [node name="RayCastOrigin" type="Node3D" parent="WeaponsManager" unique_id=964028775]
 
 [node name="WeaponRayCast" type="RayCast3D" parent="WeaponsManager/RayCastOrigin" unique_id=1650999367]
 target_position = Vector3(0, 0, -10)
-collision_mask = 6
+collision_mask = 7
 
-[node name="Knife" parent="WeaponsManager" unique_id=171239475 instance=ExtResource("8_yllr7")]
+[node name="AssualtRifle" parent="WeaponsManager" unique_id=240215704 instance=ExtResource("5_8t03j")]
 
 [node name="Pistol" parent="WeaponsManager" unique_id=1058031305 instance=ExtResource("4_hg6s5")]
 
-[node name="AssualtRifle" parent="WeaponsManager" unique_id=240215704 instance=ExtResource("5_8t03j")]
+[node name="Knife" parent="WeaponsManager" unique_id=171239475 instance=ExtResource("8_yllr7")]
+
+[node name="Molotov" parent="WeaponsManager" unique_id=194827361 instance=ExtResource("9_moltv")]
 
 [node name="AssualtBurstRifle" parent="WeaponsManager" unique_id=13097583 instance=ExtResource("6_2ieo8")]
 

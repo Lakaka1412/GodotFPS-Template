@@ -33,6 +33,15 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("weapon_change_prev"):
 			Global.weapon_switch_prev.emit()
 
+		if Input.is_action_just_pressed("weapon_slot_1"):
+			Global.weapon_switch_slot.emit(1)
+		elif Input.is_action_just_pressed("weapon_slot_2"):
+			Global.weapon_switch_slot.emit(2)
+		elif Input.is_action_just_pressed("weapon_slot_3"):
+			Global.weapon_switch_slot.emit(3)
+		elif Input.is_action_just_pressed("weapon_slot_4"):
+			Global.weapon_switch_slot.emit(4)
+
 	#ACTIVATE
 	if Input.is_action_just_pressed("activate"):
 		Global.activate_pressed.emit()

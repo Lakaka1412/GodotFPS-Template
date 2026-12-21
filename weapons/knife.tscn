@@ -3,11 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://dtkna74y7fni" path="res://common/weapon/weapon_base.tscn" id="1_yyc7w"]
 
 [node name="Knife" unique_id=1058031305 instance=ExtResource("1_yyc7w")]
+weapon_slot = 3
+weapon_display_name = "KNIFE"
 is_melee_weapon = true
-firing_distance = 1.0
+allow_aim_mode = false
+firing_distance = 2.4
 animation_fire = "knife"
 animation_reload = ""
 bullet_type = 0
+damage = 55.0
+cooldown = 0.45
 mag_capacity = 1
 firing_vfx = null
 bullet_decal = null

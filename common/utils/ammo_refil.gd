@@ -13,6 +13,7 @@ extends Area3D
 @export var rocket_ammo: int = 999
 @export var fuel_ammo: int = 999
 @export var plasma_ammo: int = 999
+@export var molotov_ammo: int = 999
 
 var player_in_range: bool = false
 var is_depleted: bool = false
@@ -45,6 +46,7 @@ func _refill_player() -> void:
 		[Bullets.AmmoType.ROCKET,        rocket_ammo],
 		[Bullets.AmmoType.FUEL,          fuel_ammo],
 		[Bullets.AmmoType.PLASMA,        plasma_ammo],
+		[Bullets.AmmoType.MOLOTOV,       molotov_ammo],
 	]
 
 	for entry in refill_map:
@@ -81,12 +83,13 @@ func _drain_stock(entry: Array, amount: int) -> void:
 		Bullets.AmmoType.ROCKET:        rocket_ammo        -= amount
 		Bullets.AmmoType.FUEL:          fuel_ammo          -= amount
 		Bullets.AmmoType.PLASMA:        plasma_ammo        -= amount
+		Bullets.AmmoType.MOLOTOV:       molotov_ammo       -= amount
 
 
 func _check_depleted() -> void:
 	var total: int = (pistol_ammo + smg_ammo + assault_ammo + shotgun_ammo +
 		lmg_ammo + sniper_ammo + hand_grenade_ammo + smoke_grenade_ammo +
-		rocket_ammo + fuel_ammo + plasma_ammo)
+		rocket_ammo + fuel_ammo + plasma_ammo + molotov_ammo)
 	if total <= 0:
 		is_depleted = true
 

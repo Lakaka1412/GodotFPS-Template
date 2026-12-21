@@ -13,7 +13,8 @@ enum AmmoType {
 	SMOKE_GRENADE,
 	ROCKET,
 	FUEL,
-	PLASMA
+	PLASMA,
+	MOLOTOV
 }
 
 # Dictionary to store ammo counts for each type
@@ -65,6 +66,10 @@ var ammo_inventory: Dictionary = {
 	AmmoType.PLASMA: {
 		"current": 50,
 		"max": 150
+	},
+	AmmoType.MOLOTOV: {
+		"current": 3,
+		"max": 5
 	}
 }
 
